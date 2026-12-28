@@ -110,7 +110,7 @@ abstract contract EscrowCore is IEscrow {
         return _open(id, terms, payer, amount, allowProof);
     }
 
-    function _open(bytes32 id, EscrowTerms calldata terms, address payer, uint256 amount, bytes memory allowProof)
+    function _open(bytes32 id, EscrowTerms memory terms, address payer, uint256 amount, bytes memory allowProof)
         internal
         returns (bytes32)
     {

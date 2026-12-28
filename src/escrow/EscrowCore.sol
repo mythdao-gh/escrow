@@ -328,5 +328,4 @@ abstract contract EscrowCore is IEscrow {
         if (!ok || (ret.length >= 32 && !abi.decode(ret, (bool)))) revert TransferFailed();
     }
 
-    receive() external payable {}
 }

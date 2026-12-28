@@ -1,0 +1,6 @@
+[submodule "lib/governance"]
+	path = lib/governance
+	url = https://github.com/mythdao-gh/governance
+[submodule "lib/forge-std"]
+	path = lib/forge-std
+	url = https://github.com/foundry-rs/forge-std

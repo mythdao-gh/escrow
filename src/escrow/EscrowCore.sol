@@ -70,6 +70,11 @@ abstract contract EscrowCore is IEscrow {
 
     /// @inheritdoc IEscrow
     function escrowState(bytes32 id) external view returns (EscrowState memory) {
+        return _escrowState(id);
+    }
+
+    /// @dev The internal state read, callable by the embedding contract.
+    function _escrowState(bytes32 id) internal view returns (EscrowState memory) {
         return _l().escrows[id];
     }
 

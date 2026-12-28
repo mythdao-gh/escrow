@@ -106,7 +106,7 @@ abstract contract EscrowCore is IEscrow {
     }
 
     function _open(bytes32 id, EscrowTerms calldata terms, address payer, uint256 amount, bytes memory allowProof)
-        private
+        internal
         returns (bytes32)
     {
         if (amount == 0) revert AmountRequired();
@@ -170,6 +170,11 @@ abstract contract EscrowCore is IEscrow {
 
     /// @inheritdoc IEscrow
     function settle(bytes32 id, bytes calldata proof) external {
+        _settle(id, proof);
+    }
+
+    /// @dev The settle implementation, callable by the embedding contract.
+    function _settle(bytes32 id, bytes memory proof) internal {
         Layout storage l = _l();
         EscrowState storage e = l.escrows[id];
         if (e.status == 0) revert UnknownEscrow(id);
@@ -193,7 +198,7 @@ abstract contract EscrowCore is IEscrow {
     }
 
     /// @dev A condition that reverts or returns a short/garbage answer is false.
-    function _conditionHolds(address condition, bytes32 id, bytes calldata proof) private view returns (bool) {
+    function _conditionHolds(address condition, bytes32 id, bytes memory proof) private view returns (bool) {
         if (condition == address(0)) return true;
         (bool ok, bytes memory ret) = condition.staticcall(
             abi.encodeCall(IEscrowCondition.isSatisfied, (id, proof))
@@ -206,6 +211,11 @@ abstract contract EscrowCore is IEscrow {
 
     /// @inheritdoc IEscrow
     function refund(bytes32 id) external {
+        _refund(id);
+    }
+
+    /// @dev The refund implementation, callable by the embedding contract.
+    function _refund(bytes32 id) internal {
         Layout storage l = _l();
         EscrowState storage e = l.escrows[id];
         if (e.status == 0) revert UnknownEscrow(id);

@@ -318,6 +318,9 @@ abstract contract EscrowCore is IEscrow {
     }
 
     function _pushToken(address token, address to, uint256 amount) private {
+        // paying the contract itself is a no-op (an embedded escrow whose payee
+        // is the embedder keeps the funds where they already are)
+        if (to == address(this)) return;
         if (token == address(0)) {
             (bool sent,) = to.call{value: amount}("");
             if (!sent) revert TransferFailed();
